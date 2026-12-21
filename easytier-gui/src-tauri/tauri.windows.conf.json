@@ -11,7 +11,7 @@
                 "installerHooks": "./windows/installer-hooks.nsh"
             },
             "webviewInstallMode": {
-                "type": "embedBootstrapper"
+                "type": "skip"
             }
         }
     }

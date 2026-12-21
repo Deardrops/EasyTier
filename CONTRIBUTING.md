@@ -43,17 +43,14 @@ sudo apt-get update && sudo apt-get install -y \
 
 # GUI build dependencies
 sudo apt install -y \
-    libwebkit2gtk-4.1-dev \
     build-essential \
-    curl \
-    wget \
-    file \
-    libgtk-3-dev \
-    librsvg2-dev \
-    libxdo-dev \
+    libxkbcommon-x11-dev \
+    libxcb1-dev \
+    libwayland-dev \
+    libfontconfig1-dev \
+    libvulkan1 \
     libssl-dev \
-    libappindicator3-dev \
-    patchelf
+    mold
 
 # Testing dependencies
 sudo apt install -y bridge-utils
@@ -126,25 +123,15 @@ existing matching binary.
 
 ### Building GUI
 
+Build the native GPUI desktop client from the repository root.
+
 ```bash
-# 1. Build frontend
-pnpm -r build
-
-# 2. Build GUI application
-cd easytier-gui
-
-# Linux
-pnpm tauri build --target x86_64-unknown-linux-gnu
-
-# macOS
-pnpm tauri build --target x86_64-apple-darwin      # Intel
-pnpm tauri build --target aarch64-apple-darwin     # Apple Silicon
-
-# Windows
-pnpm tauri build --target x86_64-pc-windows-msvc   # x64
+cargo run --locked -p easytier-gui
+cargo test --locked -p easytier-gui --bin easytier-gui
+cargo build --locked --release -p easytier-gui
 ```
 
-Build artifacts: `easytier-gui/src-tauri/target/release/bundle/`
+The executable is in `target/release/`. See the [GUI README](easytier-gui/README.md) for runtime dependencies and packaging.
 
 ### Building Mobile
 

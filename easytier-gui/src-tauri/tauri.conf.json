@@ -1,10 +1,5 @@
 {
-  "build": {
-    "beforeDevCommand": "pnpm dev",
-    "beforeBuildCommand": "pnpm build",
-    "frontendDist": "../dist",
-    "devUrl": "http://localhost:1420"
-  },
+  "build": {},
   "bundle": {
     "active": true,
     "targets": "all",
@@ -18,7 +13,8 @@
     "linux": {
       "deb": {
         "depends": [
-          "pkexec | policykit-1"
+          "libxkbcommon-x11-0",
+          "libvulkan1"
         ]
       }
     }

@@ -13,7 +13,7 @@ use winapi::um::processthreadsapi::{GetCurrentProcess, OpenProcessToken};
 use winapi::um::securitybaseapi::GetTokenInformation;
 use winapi::um::winnt::{HANDLE, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation};
 use windows::Win32::UI::Shell::ShellExecuteW;
-use windows::Win32::UI::WindowsAndMessaging::SW_HIDE;
+use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 use windows::core::{HSTRING, PCWSTR, w};
 
 /// The implementation of state check and elevated executing varies on each platform
@@ -101,7 +101,7 @@ impl Command {
                 &HSTRING::from(self.cmd.get_program()),
                 &HSTRING::from(parameters),
                 PCWSTR::null(),
-                SW_HIDE,
+                SW_SHOWNORMAL,
             )
         };
         Ok(Output {

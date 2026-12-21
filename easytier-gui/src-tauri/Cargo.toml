@@ -14,6 +14,38 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 
 [dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+easytier = { workspace = true, default-features = true }
+easytier-core = { workspace = true, default-features = true }
+tokio = { workspace = true, default-features = true, features = ["full"] }
+anyhow.workspace = true
+uuid.workspace = true
+async-trait.workspace = true
+url = { workspace = true, features = ["serde"] }
+
+once_cell.workspace = true
+dashmap.workspace = true
+
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+gpui = "0.2.2"
+gpui-component = "0.5.1"
+gpui-component-assets = "0.5.1"
+dirs = "6"
+sha2.workspace = true
+chrono.workspace = true
+cidr.workspace = true
+base64.workspace = true
+rand.workspace = true
+sys-locale.workspace = true
+qrcode = { version = "0.15", default-features = false, features = ["std"] }
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile.workspace = true
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
 # wry 0.47 may crash on android, see https://github.com/EasyTier/EasyTier/issues/527
 tauri = { workspace = true, features = [
     "tray-icon",
@@ -22,28 +54,18 @@ tauri = { workspace = true, features = [
     "devtools",
 ] }
 
-serde = { workspace = true, features = ["derive"] }
-serde_json.workspace = true
-
-easytier = { workspace = true, default-features = true }
-easytier-core = { workspace = true, default-features = true }
-tokio = { workspace = true, default-features = true, features = ["full"] }
-anyhow.workspace = true
-
-once_cell.workspace = true
-dashmap.workspace = true
-
-
 tauri-plugin-shell = "2.3.6"
 tauri-plugin-process = "2.3.1"
 tauri-plugin-clipboard-manager = "2.3.3"
 tauri-plugin-vpnservice = { path = "../../tauri-plugin-vpnservice" }
 tauri-plugin-os = "2.3.2"
 
-uuid.workspace = true
-async-trait.workspace = true
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = "0.3.9"
+x11rb = "0.13"
 
-url = { workspace = true, features = ["serde"] }
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+tray-icon = "0.24"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { workspace = true, features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
@@ -66,9 +88,6 @@ thunk-rs = { workspace = true, features = [
 [features]
 # This feature is used for production builds or when a dev server is not specified, DO NOT REMOVE!!
 custom-protocol = ["tauri/custom-protocol"]
-
-[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
-tauri-plugin-single-instance = "2.4.4"
 
 [package.metadata.cargo-machete]
 ignored = [

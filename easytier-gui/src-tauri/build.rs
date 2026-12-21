@@ -8,5 +8,7 @@ fn main() {
         thunk::thunk();
     }
 
-    tauri_build::build();
+    if matches!(target_os.as_str(), "android" | "ios") {
+        tauri_build::build();
+    }
 }
